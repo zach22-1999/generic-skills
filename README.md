@@ -1,0 +1,81 @@
+# Generic Skills
+
+> **作者**：Zach ｜ 公众号「Zach的进化笔记」
+>
+> Learn in public！把可复用的方法论做成 AI 可以安装和执行的 skill。
+
+---
+
+## 这个仓库是什么
+
+一个面向通用工作场景的公开 skill 仓库。
+
+这里不放品牌私有运营资料，也不放内部工作成果；只放可以被 Claude Code、Codex、Cursor 这类 IDE 直接调用的通用 skill。
+
+## 当前状态
+
+**Status: Ready to Push**
+
+发布前固定流程见：
+[docs/release-gate.md](./docs/release-gate.md)
+
+---
+
+## 推荐安装方式：让 AI 帮你装
+
+推荐在以下 IDE 中直接用自然语言安装：
+
+- Claude Code
+- Codex
+- Cursor
+
+把下面这句话直接发给你的 AI：
+
+```text
+帮我安装 `zach-leadership-coach` 这个 skill，来源仓库是 `generic-skills`。直接装到当前工作区，并把依赖一起检查好。
+```
+
+手动安装仍然保留，但只作为降级方案：
+[docs/manual-install.md](./docs/manual-install.md)
+
+---
+
+## 当前 Skills
+
+| Skill | 解决什么问题 | 状态 |
+|---|---|---|
+| [zach-leadership-coach](./skills/zach-leadership-coach/README.md) | 用亚马逊领导力原则做决策、复盘、自检和沟通教练 | Ready |
+
+---
+
+## 仓库边界
+
+这个仓库只接收：
+
+- 通用型思维与教练类 skill
+- 不依赖品牌私有数据的能力
+- 可以公开分发的参考资料和示例
+
+这个仓库不接收：
+
+- 亚马逊品牌私有运营资料
+- 内部客户资料、真实店铺数据、飞书身份、密钥
+- 领星 MCP、固定出口网关和服务器运维内容
+
+---
+
+## 关于作者
+
+关注「**Zach的进化笔记**」，获取 AI x 跨境电商的实战经验、工具和方法论：
+
+<img src="./assets/traffic/wechat-official-account.jpg" width="200" alt="公众号二维码" />
+
+扫码加入交流群，一起交流 AI + 跨境电商的实战玩法：
+
+<img src="./assets/traffic/wechat-group.jpeg" width="200" alt="交流群二维码" />
+
+---
+
+## License
+
+MIT
