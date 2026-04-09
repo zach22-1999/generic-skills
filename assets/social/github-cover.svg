@@ -1,70 +1,45 @@
 <svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="80" y1="40" x2="1180" y2="600" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg" x1="120" y1="80" x2="1160" y2="560" gradientUnits="userSpaceOnUse">
       <stop stop-color="#F7F4EC"/>
-      <stop offset="0.52" stop-color="#E8F1F7"/>
-      <stop offset="1" stop-color="#DDEBE1"/>
+      <stop offset="1" stop-color="#EEF3EF"/>
     </linearGradient>
-    <linearGradient id="card" x1="250" y1="120" x2="1040" y2="520" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.78"/>
-    </linearGradient>
-    <filter id="shadow" x="170" y="70" width="940" height="480" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="20" stdDeviation="25" flood-color="#103B2F" flood-opacity="0.12"/>
+    <filter id="shadow" x="760" y="132" width="270" height="334" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0F3B2E" flood-opacity="0.12"/>
     </filter>
   </defs>
 
-  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="24" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="640" rx="24" stroke="#D9E4DC"/>
 
-  <g opacity="0.45">
-    <circle cx="156" cy="104" r="84" fill="#F1C95B"/>
-    <circle cx="1160" cy="96" r="102" fill="#87B9E7"/>
-    <circle cx="1120" cy="548" r="138" fill="#9EC7A6"/>
-    <circle cx="132" cy="544" r="116" fill="#F4D8C8"/>
-  </g>
+  <rect x="84" y="84" width="132" height="38" rx="19" fill="#103B2F"/>
+  <text x="150" y="109" text-anchor="middle" fill="white" font-size="18" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">公开仓库</text>
 
-  <g opacity="0.12" stroke="#103B2F">
-    <path d="M80 170H1200"/>
-    <path d="M80 250H1200"/>
-    <path d="M80 330H1200"/>
-    <path d="M80 410H1200"/>
-    <path d="M80 490H1200"/>
-    <path d="M180 60V580"/>
-    <path d="M360 60V580"/>
-    <path d="M540 60V580"/>
-    <path d="M720 60V580"/>
-    <path d="M900 60V580"/>
-    <path d="M1080 60V580"/>
+  <rect x="84" y="146" width="520" height="6" rx="3" fill="#D9E4DC"/>
+
+  <text x="84" y="248" fill="#103B2F" font-size="72" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="800">Zach 的 Skills</text>
+  <text x="84" y="338" fill="#4B675B" font-size="28" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="600">通用型 AI Skills 仓库</text>
+  <text x="84" y="392" fill="#5E786D" font-size="24" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="500">适用于 Claude Code、Codex、Cursor 的自然语言安装</text>
+
+  <g>
+    <rect x="84" y="442" width="148" height="46" rx="23" fill="#EAF2ED"/>
+    <text x="158" y="472" text-anchor="middle" fill="#103B2F" font-size="22" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">教练</text>
+
+    <rect x="248" y="442" width="148" height="46" rx="23" fill="#EAF2ED"/>
+    <text x="322" y="472" text-anchor="middle" fill="#103B2F" font-size="22" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">思考</text>
+
+    <rect x="412" y="442" width="178" height="46" rx="23" fill="#EAF2ED"/>
+    <text x="501" y="472" text-anchor="middle" fill="#103B2F" font-size="22" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">方法论</text>
   </g>
 
   <g filter="url(#shadow)">
-    <rect x="220" y="110" width="840" height="420" rx="36" fill="url(#card)"/>
+    <rect x="792" y="164" width="206" height="270" rx="28" fill="white"/>
   </g>
+  <rect x="828" y="202" width="134" height="10" rx="5" fill="#103B2F"/>
+  <rect x="828" y="232" width="98" height="10" rx="5" fill="#C8D9D0"/>
+  <rect x="828" y="298" width="134" height="56" rx="18" fill="#F2F7F4"/>
+  <text x="895" y="332" text-anchor="middle" fill="#103B2F" font-size="24" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="700">可安装</text>
+  <rect x="828" y="370" width="134" height="24" rx="12" fill="#EAF2ED"/>
 
-  <rect x="270" y="154" width="160" height="42" rx="21" fill="#103B2F"/>
-  <text x="350" y="181" text-anchor="middle" fill="#FFFFFF" font-size="20" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="700">PUBLIC REPO</text>
-
-  <text x="270" y="280" fill="#103B2F" font-size="78" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="800">Generic Skills</text>
-  <text x="272" y="334" fill="#2E5A4B" font-size="28" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="500">
-    Installable AI skills for coaching, thinking, and reusable work methods
-  </text>
-
-  <text x="272" y="394" fill="#587367" font-size="24" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="500">
-    Claude Code · Codex · Cursor · Natural-language installation
-  </text>
-
-  <g>
-    <rect x="272" y="438" width="156" height="46" rx="23" fill="#F2F7F4"/>
-    <text x="350" y="467" text-anchor="middle" fill="#103B2F" font-size="22" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="700">Coach</text>
-
-    <rect x="446" y="438" width="182" height="46" rx="23" fill="#EFF4FB"/>
-    <text x="537" y="467" text-anchor="middle" fill="#214D70" font-size="22" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="700">Thinking</text>
-
-    <rect x="646" y="438" width="206" height="46" rx="23" fill="#F6F1E8"/>
-    <text x="749" y="467" text-anchor="middle" fill="#765827" font-size="22" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="700">Reusable</text>
-  </g>
-
-  <text x="968" y="560" text-anchor="end" fill="#587367" font-size="22" font-family="SF Pro Display, Inter, Arial, sans-serif" font-weight="600">
-    Zach's public skill collection
-  </text>
+  <text x="1190" y="582" text-anchor="end" fill="#6D8479" font-size="20" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-weight="600">公开可安装</text>
 </svg>
