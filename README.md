@@ -4,6 +4,8 @@
 >
 > Learn in public！把可复用的方法论做成 AI 可以安装和执行的 skill。
 
+![Generic Skills Cover](./assets/social/github-cover.svg)
+
 ---
 
 ## 这个仓库是什么
