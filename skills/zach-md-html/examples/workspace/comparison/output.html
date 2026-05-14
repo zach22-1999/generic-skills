@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 框架选型 · 工作面对比</title>
+<style>
+  :root {
+    --paper: #FDF8EE;
+    --paper-deep: #F5EFE0;
+    --ink: #1A1A1A;
+    --ink-mute: #5C5957;
+    --ink-faint: #8C8884;
+    --accent: #C2410C;
+    --accent-soft: #FBE7D7;
+    --rule: #D9D2C1;
+    --rule-strong: #B0A893;
+    --ok: #4A7C59;
+    --no: #A24930;
+    --neutral: #8C8884;
+    --max-col: 820px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Han Serif SC", "Source Han Serif CN", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.78;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 4.2em 1.8em 6em;
+  }
+  .eyebrow {
+    font-size: 0.78em;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6em;
+  }
+  h1 {
+    font-size: 2.2em;
+    line-height: 1.25;
+    margin: 0 0 0.45em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .intro {
+    max-width: var(--max-col);
+    color: var(--ink-mute);
+    font-size: 1.04em;
+    margin-bottom: 3em;
+    padding-bottom: 2em;
+    border-bottom: 1px solid var(--rule);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2em;
+    margin-bottom: 3.2em;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+  }
+  .col-head {
+    border-top: 3px solid var(--ink);
+    padding-top: 1em;
+    margin-bottom: 1.1em;
+  }
+  .col-tag {
+    font-size: 0.74em;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.3em;
+  }
+  .col-name {
+    font-size: 1.45em;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 0.3em;
+  }
+  .col-tone {
+    color: var(--ink-mute);
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 1.2em;
+  }
+  .col-rating-block {
+    flex-grow: 1;
+  }
+  .rating-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0.55em 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.93em;
+  }
+  .rating-row:last-of-type {
+    border-bottom: none;
+  }
+  .rating-dim {
+    color: var(--ink-mute);
+  }
+  .stars {
+    font-family: "JetBrains Mono", "Menlo", monospace;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-size: 0.92em;
+  }
+  .stars .off {
+    color: var(--rule);
+  }
+  .verdict {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6em;
+    align-items: baseline;
+    padding: 0.6em 0;
+    font-size: 0.9em;
+  }
+  .verdict-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15em 0.55em;
+    border: 1px solid currentColor;
+  }
+  .verdict-tag.ok { color: var(--ok); }
+  .verdict-tag.no { color: var(--no); }
+  .verdict-text {
+    color: var(--ink-mute);
+    line-height: 1.55;
+  }
+  details {
+    margin-top: 1.1em;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.6em;
+  }
+  details summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 0.86em;
+    letter-spacing: 0.04em;
+    list-style: none;
+    user-select: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before {
+    content: "▸ ";
+    transition: transform 0.15s;
+    display: inline-block;
+  }
+  details[open] summary::before {
+    content: "▾ ";
+  }
+  details .detail-body {
+    margin-top: 0.7em;
+    color: var(--ink-mute);
+    font-size: 0.9em;
+    line-height: 1.7;
+  }
+  details .detail-body p { margin: 0.4em 0; }
+  .recommend {
+    margin-top: 2em;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 2em 2.2em;
+    max-width: var(--max-col);
+  }
+  .recommend-tag {
+    font-size: 0.74em;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6em;
+  }
+  .recommend h2 {
+    margin: 0 0 0.6em;
+    font-size: 1.45em;
+    font-weight: 700;
+  }
+  .recommend ol {
+    padding-left: 1.4em;
+    color: var(--ink-mute);
+    line-height: 1.78;
+  }
+  .recommend ol li { margin: 0.5em 0; }
+  .recommend ol li strong { color: var(--ink); }
+  .recommend .closing {
+    margin-top: 1.2em;
+    font-size: 0.94em;
+    color: var(--ink-mute);
+    padding-top: 1em;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .export-btn {
+    position: fixed;
+    right: 1.5em;
+    bottom: 1.5em;
+    z-index: 99;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 0.7em 1.15em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .export-btn.copied { background: var(--accent); }
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; gap: 2.6em; }
+    .frame { padding: 3em 1.3em 5em; }
+    h1 { font-size: 1.75em; }
+    .recommend { padding: 1.5em 1.6em; }
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="eyebrow">Comparison · 工作面</div>
+  <h1>Agent 框架选型：Claude Agent SDK vs LangChain vs 自建</h1>
+  <p class="intro">我们要为内部一组 AI 助手选一个 agent 框架。三个候选放台面上对比，每个都跑过 demo，每个都有优缺点。这份对比给团队拍板用。</p>
+
+  <div class="grid">
+
+    <!-- 方案 A -->
+    <div class="col">
+      <div class="col-head">
+        <div class="col-tag">方案 A</div>
+        <div class="col-name">Claude Agent SDK</div>
+        <div class="col-tone">Anthropic 官方栈，深度集成 Claude 模型 + tool use + 子 agent 编排。</div>
+      </div>
+      <div class="col-rating-block">
+        <div class="rating-row"><span class="rating-dim">开发速度</span><span class="stars">★★★★★</span></div>
+        <div class="rating-row"><span class="rating-dim">灵活性</span><span class="stars">★★★★<span class="off">★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">学习成本（低更好）</span><span class="stars">★★★★<span class="off">★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">社区生态</span><span class="stars">★★★<span class="off">★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">生产就绪</span><span class="stars">★★★★<span class="off">★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">长期可维护</span><span class="stars">★★★★★</span></div>
+      </div>
+      <div class="verdict"><span class="verdict-tag ok">适合</span><span class="verdict-text">纯 Claude 场景；少配置多产出；和 Anthropic 生态一起走。</span></div>
+      <div class="verdict"><span class="verdict-tag no">不适合</span><span class="verdict-text">multi-provider 路由；底层 prompt 流程深度自定义。</span></div>
+      <details>
+        <summary>展开详情</summary>
+        <div class="detail-body">
+          <p><strong>开发速度</strong>：半天能跑起来一个完整 agent。</p>
+          <p><strong>生产就绪</strong>：内置 prompt caching / streaming / tool retry，不用自己造。</p>
+          <p><strong>长期支持</strong>：Anthropic 自己用，迭代节奏可预期，breaking change 少。</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="col">
+      <div class="col-head">
+        <div class="col-tag">方案 B</div>
+        <div class="col-name">LangChain</div>
+        <div class="col-tone">开源 multi-provider 框架，组件多、社区大、模式成熟。</div>
+      </div>
+      <div class="col-rating-block">
+        <div class="rating-row"><span class="rating-dim">开发速度</span><span class="stars">★★★<span class="off">★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">灵活性</span><span class="stars">★★★★★</span></div>
+        <div class="rating-row"><span class="rating-dim">学习成本（低更好）</span><span class="stars">★★<span class="off">★★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">社区生态</span><span class="stars">★★★★★</span></div>
+        <div class="rating-row"><span class="rating-dim">生产就绪</span><span class="stars">★★★<span class="off">★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">长期可维护</span><span class="stars">★★★<span class="off">★★</span></span></div>
+      </div>
+      <div class="verdict"><span class="verdict-tag ok">适合</span><span class="verdict-text">跨 provider；需要丰富现成组件；团队已有经验。</span></div>
+      <div class="verdict"><span class="verdict-tag no">不适合</span><span class="verdict-text">单 provider 时是过度工程；要求 API 长期稳定的核心产品。</span></div>
+      <details>
+        <summary>展开详情</summary>
+        <div class="detail-body">
+          <p><strong>抽象层</strong>：Chain / Agent / Tool / Memory 层层包裹，debug 链路长。</p>
+          <p><strong>版本风险</strong>：minor 版本经常带 breaking change，老代码常要重写。</p>
+          <p><strong>社区资源</strong>：第三方插件、教程、模板最全，遇到新需求容易找到样例。</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="col">
+      <div class="col-head">
+        <div class="col-tag">方案 C</div>
+        <div class="col-name">自建（Vanilla SDK）</div>
+        <div class="col-tone">直接用 Anthropic 官方 SDK，自己写薄薄一层封装。</div>
+      </div>
+      <div class="col-rating-block">
+        <div class="rating-row"><span class="rating-dim">开发速度</span><span class="stars">★★<span class="off">★★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">灵活性</span><span class="stars">★★★★★</span></div>
+        <div class="rating-row"><span class="rating-dim">学习成本（低更好）</span><span class="stars">★<span class="off">★★★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">社区生态</span><span class="stars">★<span class="off">★★★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">生产就绪</span><span class="stars">★★★<span class="off">★★</span></span></div>
+        <div class="rating-row"><span class="rating-dim">长期可维护</span><span class="stars">★★★★<span class="off">★</span></span></div>
+      </div>
+      <div class="verdict"><span class="verdict-tag ok">适合</span><span class="verdict-text">框架是产品的一部分；team senior 多；性能 / 安全特殊要求。</span></div>
+      <div class="verdict"><span class="verdict-tag no">不适合</span><span class="verdict-text">小团队、上线压力大、agent 不是核心差异化。</span></div>
+      <details>
+        <summary>展开详情</summary>
+        <div class="detail-body">
+          <p><strong>前期成本</strong>：要造 retry / streaming / tool dispatch / context window 管理等基础轮子。</p>
+          <p><strong>长期价值</strong>：你写的代码你最懂，没有外部框架的版本/API 风险。</p>
+          <p><strong>工程债务</strong>：维护一个内部框架本身就是一项工程债务。</p>
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+  <!-- 推荐 -->
+  <div class="recommend">
+    <div class="recommend-tag">推荐方案 · A</div>
+    <h2>Claude Agent SDK</h2>
+    <ol>
+      <li><strong>我们的核心场景就是 Claude 模型</strong>——主要 8 成业务用 Sonnet 4.6 / Opus 4.7，没有 multi-provider 需求</li>
+      <li><strong>生产就绪 + 长期支持</strong>比灵活性更重要——我们不是研究团队，是要交付产品</li>
+      <li><strong>学习成本低</strong>让团队半天上手，不用花两周教 LangChain 抽象</li>
+      <li><strong>prompt caching / tool retry</strong> 等关键能力官方内置，自己实现要踩坑</li>
+    </ol>
+    <p class="closing">LangChain 留作"未来有跨 provider 需求"的备选。自建当前不必——团队 senior 数量不够撑住自建框架的工程债务。</p>
+  </div>
+
+</div>
+
+<!-- 导出回路 · Thariq 5 原则第 5 条 -->
+<button class="export-btn" id="copy-md-btn" type="button">复制为 markdown</button>
+
+<script id="source-md" type="text/markdown"># Agent 框架选型：Claude Agent SDK vs LangChain vs 自建
+
+> 我们要为内部一组 AI 助手选一个 agent 框架。三个候选放台面上对比，每个都跑过 demo，每个都有优缺点。这份对比给团队拍板用。
+
+## 方案 A · Claude Agent SDK
+
+**定调**：Anthropic 官方栈，深度集成 Claude 模型 + tool use + 子 agent 编排。
+
+- 开发速度：⭐⭐⭐⭐⭐ 半天能跑起来一个完整 agent
+- 灵活性：⭐⭐⭐⭐ 提供原语，组合自由
+- 学习成本：⭐⭐⭐⭐ 文档清晰，概念少
+- 社区生态：⭐⭐⭐ 官方 + 内部用户群
+- 生产就绪：⭐⭐⭐⭐ 内置 prompt caching / streaming / tool retry
+- 长期可维护：⭐⭐⭐⭐⭐ Anthropic 自己用，长期支持
+
+适合：纯 Claude 场景；少配置多产出；和 Anthropic 生态一起走。
+不适合：multi-provider 路由；底层 prompt 流程深度自定义。
+
+## 方案 B · LangChain
+
+**定调**：开源 multi-provider 框架，组件多、社区大、模式成熟。
+
+- 开发速度：⭐⭐⭐ 上手慢，但有现成 chain 可借
+- 灵活性：⭐⭐⭐⭐⭐ 几乎任何组件都能换
+- 学习成本：⭐⭐ 抽象层多，调试链路长
+- 社区生态：⭐⭐⭐⭐⭐ 第三方插件、教程、模板最全
+- 生产就绪：⭐⭐⭐ 取决于具体组件，新版本 breaking change 多
+- 长期可维护：⭐⭐⭐ API 迭代频繁，旧代码经常要重写
+
+适合：跨 provider；需要丰富现成组件；团队已有经验。
+不适合：单 provider 场景下属于过度工程。
+
+## 方案 C · 自建（Vanilla SDK）
+
+**定调**：直接用 Anthropic 官方 SDK，自己写薄薄一层封装。
+
+- 开发速度：⭐⭐ 前期慢，要造轮子
+- 灵活性：⭐⭐⭐⭐⭐ 完全可控
+- 学习成本：⭐ 学曲线最陡
+- 社区生态：⭐ 完全自己负责
+- 生产就绪：⭐⭐⭐ 取决于自建的工程功夫
+- 长期可维护：⭐⭐⭐⭐ 你写的代码你最懂
+
+适合：框架是产品的一部分；team senior 多；性能/安全特殊要求。
+不适合：小团队、上线压力大、agent 不是核心差异化。
+
+## 推荐方案
+
+**A · Claude Agent SDK**
+
+理由：
+1. 我们的核心场景就是 Claude 模型——主要 8 成业务用 Sonnet 4.6 / Opus 4.7
+2. 生产就绪 + 长期支持比灵活性更重要
+3. 学习成本低让团队半天上手
+4. prompt caching / tool retry 等关键能力官方内置
+
+LangChain 留作"如果未来有跨 provider 需求"的备选。自建当前不必。
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('copy-md-btn');
+  var md = document.getElementById('source-md').textContent;
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(md).then(function(){
+      btn.classList.add('copied');
+      btn.textContent = '✓  已复制 markdown';
+      setTimeout(function(){
+        btn.classList.remove('copied');
+        btn.textContent = '复制为 markdown';
+      }, 1800);
+    }, function(){
+      btn.textContent = '复制失败';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

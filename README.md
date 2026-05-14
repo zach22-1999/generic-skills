@@ -34,10 +34,14 @@ GitHub Social preview 上传说明见：
 - Codex
 - Cursor
 
-把下面这句话直接发给你的 AI：
+把下面这类话直接发给你的 AI：
 
 ```text
 帮我安装 `zach-leadership-coach` 这个 skill，来源仓库是 `generic-skills`。直接装到当前工作区，并把依赖一起检查好。
+```
+
+```text
+帮我安装 `zach-md-html` 这个 skill，来源仓库是 `generic-skills`。直接装到当前工作区，并检查 pandoc 和 Python 依赖。
 ```
 
 手动安装仍然保留，但只作为降级方案：
@@ -50,6 +54,7 @@ GitHub Social preview 上传说明见：
 | Skill | 解决什么问题 | 状态 |
 |---|---|---|
 | [zach-leadership-coach](./skills/zach-leadership-coach/README.md) | 用亚马逊领导力原则做决策、复盘、自检和沟通教练 | Ready |
+| [zach-md-html](./skills/zach-md-html/README.md) | 把 md/html/docx/pdf/url 串成可复用的文档转换与发布流水线 | Ready |
 
 ---
 
@@ -58,6 +63,7 @@ GitHub Social preview 上传说明见：
 这个仓库只接收：
 
 - 通用型思维与教练类 skill
+- 通用型文档转换、发布和知识工作流 skill
 - 不依赖品牌私有数据的能力
 - 可以公开分发的参考资料和示例
 

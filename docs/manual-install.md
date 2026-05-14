@@ -14,6 +14,7 @@ cd generic-skills
 当前示例：
 
 - `skills/zach-leadership-coach`
+- `skills/zach-md-html`
 
 ## 3. 放到你的工作区
 
@@ -24,6 +25,8 @@ cd generic-skills
 ```bash
 mkdir -p /path/to/your-workspace/.claude/skills
 cp -R skills/zach-leadership-coach /path/to/your-workspace/.claude/skills/
+# 或者：
+cp -R skills/zach-md-html /path/to/your-workspace/.claude/skills/
 ```
 
 ### Codex / Cursor
@@ -37,4 +40,10 @@ cp -R skills/zach-leadership-coach /path/to/your-workspace/.claude/skills/
 
 ```text
 请使用 zach-leadership-coach，帮我做一次领导力原则自检。
+```
+
+或：
+
+```text
+请使用 zach-md-html，把 examples/input/md-vs-html.md 转成 article 风格 HTML。
 ```
