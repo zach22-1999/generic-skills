@@ -1,6 +1,6 @@
 # Generic Skills
 
-> **作者**：Zach ｜ 公众号「Zach的进化笔记」
+> **作者**：[Zach](https://github.com/zach22-1999) ｜ 公众号「Zach的进化笔记」
 >
 > Learn in public！把可复用的方法论做成 AI 可以安装和执行的 skill。
 
