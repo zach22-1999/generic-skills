@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/zach-term-miner/term-prompt-pack.schema.json",
+  "title": "Term Prompt Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_kind", "schema_version", "artifact_id", "generated_at", "locale",
+    "title", "summary", "task", "terms", "prompt_rewrites", "learning_path", "unverified", "evidence_summary"
+  ],
+  "properties": {
+    "artifact_kind": { "const": "term_prompt_pack" },
+    "schema_version": { "const": 1 },
+    "artifact_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$" },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "locale": { "type": "string", "minLength": 2 },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "task": { "$ref": "#/$defs/task" },
+    "terms": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/term" } },
+    "prompt_rewrites": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rewrite" } },
+    "learning_path": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/learningStep" } },
+    "unverified": { "type": "array", "items": { "$ref": "#/$defs/unverifiedTerm" } },
+    "evidence_summary": { "$ref": "#/$defs/evidenceSummary" }
+  },
+  "$defs": {
+    "stringArray": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goal", "known", "domain", "assumptions"],
+      "properties": {
+        "goal": { "type": "string", "minLength": 1 },
+        "known": { "type": "string", "minLength": 1 },
+        "domain": { "type": "string", "minLength": 1 },
+        "assumptions": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "kind"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["paper", "standard", "book", "official", "secondary", "user_material"] },
+        "author": { "type": "string" },
+        "year": { "type": "integer", "minimum": 1000, "maximum": 2200 },
+        "url": { "type": "string", "pattern": "^https?://" }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "term", "chinese_name", "definition", "why_for_this_task", "source_status", "sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+        "term": { "type": "string", "minLength": 1 },
+        "chinese_name": { "type": "string", "minLength": 1 },
+        "definition": { "type": "string", "minLength": 1 },
+        "why_for_this_task": { "type": "string", "minLength": 1 },
+        "source_status": { "enum": ["verified", "source_defined", "private", "unverified"] },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "rewrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "term_ids", "plain_prompt", "term_prompt", "added_dimensions"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+        "term_ids": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "type": "string" } },
+        "plain_prompt": { "type": "string", "minLength": 1 },
+        "term_prompt": { "type": "string", "minLength": 1 },
+        "added_dimensions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "learningStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["term_id", "minutes", "why_this_order"],
+      "properties": {
+        "term_id": { "type": "string" },
+        "minutes": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "why_this_order": { "type": "string", "minLength": 1 }
+      }
+    },
+    "unverifiedTerm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["term", "reason"],
+      "properties": {
+        "term": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidenceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verified", "source_defined", "private", "unverified", "online_verification", "notes"],
+      "properties": {
+        "verified": { "type": "integer", "minimum": 0 },
+        "source_defined": { "type": "integer", "minimum": 0 },
+        "private": { "type": "integer", "minimum": 0 },
+        "unverified": { "type": "integer", "minimum": 0 },
+        "online_verification": { "type": "boolean" },
+        "notes": { "$ref": "#/$defs/stringArray" }
+      }
+    }
+  }
+}

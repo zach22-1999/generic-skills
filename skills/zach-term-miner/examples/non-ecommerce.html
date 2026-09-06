@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>团队季度 OKR：用五个词让 AI 从待办清单升级成可衡量的目标体系</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--card:#fffdf8;--ink:#1c1f1d;--muted:#5f6663;--line:#d9d4c7;--accent:#1f6f5c;--accent-soft:#e3efe9;--warn:#8a5a12;--warn-soft:#f6e8cf;--code:#f0ede4;--shadow:0 10px 30px rgba(20,30,25,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#161a18;--card:#1f2523;--ink:#eef1ec;--muted:#a3aca6;--line:#36403b;--accent:#7cc8b0;--accent-soft:#213a32;--warn:#e0a85a;--warn-soft:#3f3118;--code:#252c29;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,-apple-system,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;line-height:1.7;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:1.75rem;line-height:1.3;margin:0 0 12px}h2{font-size:1.2rem;margin:0 0 14px;padding-top:6px}h3{font-size:1.02rem;margin:0 0 6px}
+p{margin:0 0 10px}.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+section{margin:0 0 36px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;border:1px solid var(--line);background:var(--card)}
+.badge.accent{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.banner{background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:12px;padding:12px 16px;margin:18px 0 0;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow);break-inside:avoid}
+.card .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.status{font-size:.78rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.status.verified{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.status.private,.status.unverified{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dt{color:var(--muted);font-size:.9rem}dd{margin:0}
+.sources{margin:10px 0 0;padding:0;list-style:none;font-size:.88rem;color:var(--muted)}.sources li{margin:2px 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media (max-width:640px){.compare{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+.prompt{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.prompt .label{font-size:.78rem;color:var(--muted);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.prompt pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;line-height:1.6}
+.prompt.term{border-color:var(--accent)}
+button.copy{font:inherit;font-size:.76rem;padding:2px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul.dims{margin:8px 0 0;padding-left:20px}ul.dims li{margin:3px 0}
+ol.path{margin:0;padding-left:22px}ol.path li{margin:0 0 10px}.minutes{color:var(--accent);font-weight:600;margin-right:6px}
+.assump{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:.92rem}
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
+@media print{body{background:#fff;color:#000}main{padding:0;max-width:none}.card{box-shadow:none;border-color:#bbb}button.copy{display:none}section{break-inside:auto}h2{break-after:avoid}.prompt{border-color:#999}}
+</style>
+</head>
+<body>
+<main id="zach-term-miner-root">
+<section>
+<p class="eyebrow">术语挖掘 · 30 秒摘要</p>
+<h1>团队季度 OKR：用五个词让 AI 从待办清单升级成可衡量的目标体系</h1>
+<p>你要给团队写下季度目标。OKR 定两层结构，SMART 逐条检查关键结果，领先与滞后指标保证季度中途能纠偏，承诺型与挑战型定完成标准，北极星指标做全局对齐。</p>
+<div class="badges"><span class="badge accent">5 个术语</span><span class="badge">已核验 4</span><span class="badge">有来源 1</span><span class="badge">待核验 0</span><span class="badge">3 组 prompt 对照</span></div>
+
+</section>
+<section>
+<h2>你的任务</h2>
+<div class="card"><dl>
+<dt>要做什么</dt><dd>给一个 10 人团队写下季度目标，让每个人知道要做到什么程度</dd>
+<dt>已经知道什么</dt><dd>有三个方向的想法：客户续费、新客获取、团队方向感；没有写过正式目标文档</dd>
+<dt>哪个领域</dt><dd>团队管理与目标设定</dd>
+</dl><p><strong>我的假设（你没说、我补的）</strong></p><ul class="assump"><li>团队所在公司已有年度方向，但没有明确的北极星指标</li><li>目标周期为一个季度</li></ul></div>
+</section>
+<section>
+<h2>必要术语</h2>
+<p class="muted">只列会改变 AI 输出方式的词。定义来自来源，「为什么影响这个任务」是本次判断。</p>
+<article class="card" id="term-okr"><div class="head"><h3>1. OKR (Objectives and Key Results) <span class="muted">· 目标与关键结果</span></h3><span class="status verified">已核验</span></div><dl><dt>一句话定义</dt><dd>目标（O）说清要去哪，关键结果（KR）用可衡量的结果说清怎么算到了；一个目标配 3–5 个关键结果。</dd><dt>为什么影响这个任务</dt><dd>AI 会把你的想法拆成定性的目标和可量化的关键结果两层，而不是写成一串待办事项。</dd></dl><ul class="sources"><li>Measure What Matters（著作，John Doerr，2018）</li><li>High Output Management（著作，Andrew S. Grove，1983）</li></ul></article><article class="card" id="term-smart"><div class="head"><h3>2. SMART <span class="muted">· SMART 原则</span></h3><span class="status verified">已核验</span></div><dl><dt>一句话定义</dt><dd>写目标的五个检查项：具体、可衡量、可分配或可达成、现实、有时限。</dd><dt>为什么影响这个任务</dt><dd>让 AI 逐条检查每个关键结果是否可衡量、有时限，把「提升用户满意度」改成「Q4 NPS 从 30 到 45」。</dd></dl><ul class="sources"><li>There&#x27;s a S.M.A.R.T. Way to Write Management&#x27;s Goals and Objectives（论文/标准，George T. Doran，1981）</li></ul></article><article class="card" id="term-leading-lagging"><div class="head"><h3>3. Leading vs Lagging Indicators <span class="muted">· 领先指标与滞后指标</span></h3><span class="status verified">已核验</span></div><dl><dt>一句话定义</dt><dd>滞后指标是结果（如季度营收），领先指标是能提前预示结果、可以主动驱动的过程量（如周活跃客户拜访数）。</dd><dt>为什么影响这个任务</dt><dd>AI 会检查你的关键结果是不是全是滞后指标，并补上能在季度中途就看出偏差的领先指标。</dd></dl><ul class="sources"><li>The Balanced Scorecard: Translating Strategy into Action（著作，Robert S. Kaplan, David P. Norton，1996）</li></ul></article><article class="card" id="term-committed-aspirational"><div class="head"><h3>4. Committed vs Aspirational OKRs <span class="muted">· 承诺型与挑战型 OKR</span></h3><span class="status verified">已核验</span></div><dl><dt>一句话定义</dt><dd>承诺型 OKR 必须 100% 完成，资源要保证；挑战型 OKR 允许只完成六七成，用来拉伸团队上限。</dd><dt>为什么影响这个任务</dt><dd>AI 会让你先给每个目标定性质，避免把所有目标都当承诺型，年底全部「未完成」打击士气。</dd></dl><ul class="sources"><li>Google re:Work：Set goals with OKRs（官方文档，Google）</li></ul></article><article class="card" id="term-north-star"><div class="head"><h3>5. North Star Metric <span class="muted">· 北极星指标</span></h3><span class="status source_defined">有来源</span></div><dl><dt>一句话定义</dt><dd>最能代表产品给用户交付核心价值的单一指标，全公司的目标都应能追溯到它。</dd><dt>为什么影响这个任务</dt><dd>AI 会先问你的北极星是什么，再检查每个团队 OKR 能不能连回去，防止各写各的。</dd></dl><ul class="sources"><li>增长圈从业者提出并推广的概念，常见于 Sean Ellis 相关的增长方法论文章（二手解释，Sean Ellis）</li></ul></article>
+</section>
+<section>
+<h2>prompt 前后对照</h2>
+<p class="muted">左边是不懂术语时的写法，右边是加了术语之后的写法。右边可以直接复制去用。</p>
+<article class="card"><h3>对照 1：用上 OKR (Objectives and Key Results)、SMART</h3><div class="compare"><div class="prompt plain"><p class="label"><span>大白话版</span><button class="copy" type="button">复制</button></p><pre>我们团队下个季度想把客户续费做好，也想把新客户拉进来，还想让大家的工作更有方向感。请帮我把这些想法整理成一份季度目标文档，每个目标下面写清楚要做到什么程度、用什么数字衡量、什么时候完成、怎么算完成。</pre></div><div class="prompt term"><p class="label"><span>术语版</span><button class="copy" type="button">复制</button></p><pre>请把这些季度想法整理成 OKR：每个 Objective 配 3–5 个 KR，每条 KR 按 SMART 原则检查并改写。想法：客户续费、新客获取、团队方向感。</pre></div></div><p><strong>AI 会多补的维度</strong></p><ul class="dims"><li>目标和关键结果分两层，不再是待办清单</li><li>每条关键结果有数字、基线和截止时间</li><li>「方向感」这类模糊目标会被要求量化或降级为行动</li></ul></article><article class="card"><h3>对照 2：用上 Leading vs Lagging Indicators</h3><div class="compare"><div class="prompt plain"><p class="label"><span>大白话版</span><button class="copy" type="button">复制</button></p><pre>请帮我看看这几个关键结果，是不是要等到季度结束才知道有没有完成？有没有办法让我们在季度中间就能知道方向对不对，需要的话帮我补几个指标。</pre></div><div class="prompt term"><p class="label"><span>术语版</span><button class="copy" type="button">复制</button></p><pre>请检查这组 KR 中滞后指标与领先指标的比例，为每个只有滞后指标的 Objective 补 1–2 个可周度追踪的领先指标。</pre></div></div><p><strong>AI 会多补的维度</strong></p><ul class="dims"><li>先分类再补，而不是随便加指标</li><li>领先指标带追踪频率</li><li>能看出哪个目标季度中途无法纠偏</li></ul></article><article class="card"><h3>对照 3：用上 Committed vs Aspirational OKRs、North Star Metric</h3><div class="compare"><div class="prompt plain"><p class="label"><span>大白话版</span><button class="copy" type="button">复制</button></p><pre>这些目标里，有些是一定要做到的，有些是我们想试试看的。另外我担心几个小组各写各的，跟公司大方向对不上。请帮我整理一下并提醒我哪里有问题。</pre></div><div class="prompt term"><p class="label"><span>术语版</span><button class="copy" type="button">复制</button></p><pre>请为每个 Objective 标注承诺型或挑战型，并检查所有 OKR 是否能追溯到北极星指标，列出对不上的项。</pre></div></div><p><strong>AI 会多补的维度</strong></p><ul class="dims"><li>每个目标先定性质，完成标准随之不同</li><li>有一个统一的上游指标做对齐检查</li><li>对不上的目标被明确点名，而不是笼统提醒</li></ul></article>
+</section>
+<section>
+<h2>30 分钟学习顺序</h2>
+<p class="muted">合计约 30 分钟</p><ol class="path"><li><span class="minutes">8 分钟</span><strong>OKR (Objectives and Key Results)</strong><span class="muted"> · 目标与关键结果</span><br>整份文档的骨架。</li><li><span class="minutes">5 分钟</span><strong>SMART</strong><span class="muted"> · SMART 原则</span><br>写关键结果时逐条过的检查表。</li><li><span class="minutes">7 分钟</span><strong>Leading vs Lagging Indicators</strong><span class="muted"> · 领先指标与滞后指标</span><br>最容易被忽略、又最影响季度中途纠偏的一个区别。</li><li><span class="minutes">5 分钟</span><strong>Committed vs Aspirational OKRs</strong><span class="muted"> · 承诺型与挑战型 OKR</span><br>决定完成标准，写完再补也来得及。</li><li><span class="minutes">5 分钟</span><strong>North Star Metric</strong><span class="muted"> · 北极星指标</span><br>最后用它做一次全局对齐。</li></ol>
+</section>
+<section>
+<h2>待核验</h2>
+<p class="muted">没有待核验的术语。</p>
+<ul class="assump"><li>北极星指标为从业者概念，标为有来源而非已核验。</li></ul>
+</section>
+<footer>由 zach-term-miner 生成 · 2026-09-07 · team-okr-quarter · 单文件离线页面，不联网</footer>
+</main>
+<script type="application/json" id="term-pack-data">{"artifact_kind":"term_prompt_pack","schema_version":1,"artifact_id":"team-okr-quarter","generated_at":"2026-09-07","locale":"zh-CN","title":"团队季度 OKR：用五个词让 AI 从待办清单升级成可衡量的目标体系","summary":"你要给团队写下季度目标。OKR 定两层结构，SMART 逐条检查关键结果，领先与滞后指标保证季度中途能纠偏，承诺型与挑战型定完成标准，北极星指标做全局对齐。","task":{"goal":"给一个 10 人团队写下季度目标，让每个人知道要做到什么程度","known":"有三个方向的想法：客户续费、新客获取、团队方向感；没有写过正式目标文档","domain":"团队管理与目标设定","assumptions":["团队所在公司已有年度方向，但没有明确的北极星指标","目标周期为一个季度"]},"terms":[{"id":"okr","term":"OKR (Objectives and Key Results)","chinese_name":"目标与关键结果","definition":"目标（O）说清要去哪，关键结果（KR）用可衡量的结果说清怎么算到了；一个目标配 3–5 个关键结果。","why_for_this_task":"AI 会把你的想法拆成定性的目标和可量化的关键结果两层，而不是写成一串待办事项。","source_status":"verified","sources":[{"title":"Measure What Matters","kind":"book","author":"John Doerr","year":2018},{"title":"High Output Management","kind":"book","author":"Andrew S. Grove","year":1983}]},{"id":"smart","term":"SMART","chinese_name":"SMART 原则","definition":"写目标的五个检查项：具体、可衡量、可分配或可达成、现实、有时限。","why_for_this_task":"让 AI 逐条检查每个关键结果是否可衡量、有时限，把「提升用户满意度」改成「Q4 NPS 从 30 到 45」。","source_status":"verified","sources":[{"title":"There's a S.M.A.R.T. Way to Write Management's Goals and Objectives","kind":"paper","author":"George T. Doran","year":1981}]},{"id":"leading-lagging","term":"Leading vs Lagging Indicators","chinese_name":"领先指标与滞后指标","definition":"滞后指标是结果（如季度营收），领先指标是能提前预示结果、可以主动驱动的过程量（如周活跃客户拜访数）。","why_for_this_task":"AI 会检查你的关键结果是不是全是滞后指标，并补上能在季度中途就看出偏差的领先指标。","source_status":"verified","sources":[{"title":"The Balanced Scorecard: Translating Strategy into Action","kind":"book","author":"Robert S. Kaplan, David P. Norton","year":1996}]},{"id":"committed-aspirational","term":"Committed vs Aspirational OKRs","chinese_name":"承诺型与挑战型 OKR","definition":"承诺型 OKR 必须 100% 完成，资源要保证；挑战型 OKR 允许只完成六七成，用来拉伸团队上限。","why_for_this_task":"AI 会让你先给每个目标定性质，避免把所有目标都当承诺型，年底全部「未完成」打击士气。","source_status":"verified","sources":[{"title":"Google re:Work：Set goals with OKRs","kind":"official","author":"Google"}]},{"id":"north-star","term":"North Star Metric","chinese_name":"北极星指标","definition":"最能代表产品给用户交付核心价值的单一指标，全公司的目标都应能追溯到它。","why_for_this_task":"AI 会先问你的北极星是什么，再检查每个团队 OKR 能不能连回去，防止各写各的。","source_status":"source_defined","sources":[{"title":"增长圈从业者提出并推广的概念，常见于 Sean Ellis 相关的增长方法论文章","kind":"secondary","author":"Sean Ellis"}]}],"prompt_rewrites":[{"id":"rw-okr-smart","term_ids":["okr","smart"],"plain_prompt":"我们团队下个季度想把客户续费做好，也想把新客户拉进来，还想让大家的工作更有方向感。请帮我把这些想法整理成一份季度目标文档，每个目标下面写清楚要做到什么程度、用什么数字衡量、什么时候完成、怎么算完成。","term_prompt":"请把这些季度想法整理成 OKR：每个 Objective 配 3–5 个 KR，每条 KR 按 SMART 原则检查并改写。想法：客户续费、新客获取、团队方向感。","added_dimensions":["目标和关键结果分两层，不再是待办清单","每条关键结果有数字、基线和截止时间","「方向感」这类模糊目标会被要求量化或降级为行动"]},{"id":"rw-indicators","term_ids":["leading-lagging"],"plain_prompt":"请帮我看看这几个关键结果，是不是要等到季度结束才知道有没有完成？有没有办法让我们在季度中间就能知道方向对不对，需要的话帮我补几个指标。","term_prompt":"请检查这组 KR 中滞后指标与领先指标的比例，为每个只有滞后指标的 Objective 补 1–2 个可周度追踪的领先指标。","added_dimensions":["先分类再补，而不是随便加指标","领先指标带追踪频率","能看出哪个目标季度中途无法纠偏"]},{"id":"rw-commit-northstar","term_ids":["committed-aspirational","north-star"],"plain_prompt":"这些目标里，有些是一定要做到的，有些是我们想试试看的。另外我担心几个小组各写各的，跟公司大方向对不上。请帮我整理一下并提醒我哪里有问题。","term_prompt":"请为每个 Objective 标注承诺型或挑战型，并检查所有 OKR 是否能追溯到北极星指标，列出对不上的项。","added_dimensions":["每个目标先定性质，完成标准随之不同","有一个统一的上游指标做对齐检查","对不上的目标被明确点名，而不是笼统提醒"]}],"learning_path":[{"term_id":"okr","minutes":8,"why_this_order":"整份文档的骨架。"},{"term_id":"smart","minutes":5,"why_this_order":"写关键结果时逐条过的检查表。"},{"term_id":"leading-lagging","minutes":7,"why_this_order":"最容易被忽略、又最影响季度中途纠偏的一个区别。"},{"term_id":"committed-aspirational","minutes":5,"why_this_order":"决定完成标准，写完再补也来得及。"},{"term_id":"north-star","minutes":5,"why_this_order":"最后用它做一次全局对齐。"}],"unverified":[],"evidence_summary":{"verified":4,"source_defined":1,"private":0,"unverified":0,"online_verification":true,"notes":["北极星指标为从业者概念，标为有来源而非已核验。"]}}</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('button.copy');if(!b)return;var pre=b.closest('.prompt').querySelector('pre');var text=pre.textContent;var done=function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1500);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(err){b.textContent='请手动复制';}}});
+</script>
+</body>
+</html>
