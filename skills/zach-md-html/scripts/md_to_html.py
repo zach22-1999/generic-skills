@@ -174,7 +174,10 @@ def load_theme(theme: str) -> tuple[Path, Path | None]:
         sys.stderr.write(f"[error] theme '{theme}' is missing CSS at: {css_path}\n")
         sys.exit(2)
     template_path = theme_dir / "template.html5"
-    return css_path, template_path if template_path.exists() else None
+    if template_path.exists():
+        return css_path, template_path
+    shared_template = TEMPLATE_DIR / "_shared" / "template.html5"
+    return css_path, shared_template if shared_template.exists() else None
 
 
 def infer_title_and_strip(md_path: Path, override: str | None) -> tuple[str, str]:

@@ -41,7 +41,7 @@ GitHub Social preview 上传说明见：
 ```
 
 ```text
-帮我安装 `zach-md-html` 这个 skill，来源仓库是 `generic-skills`。直接装到当前工作区，并检查 pandoc 和 Python 依赖。
+帮我安装 `zach-term-miner` 这个 skill，来源仓库是 `generic-skills`。直接装到当前工作区，并把依赖一起检查好。
 ```
 
 手动安装仍然保留，但只作为降级方案：
@@ -54,7 +54,8 @@ GitHub Social preview 上传说明见：
 | Skill | 解决什么问题 | 状态 |
 |---|---|---|
 | [zach-leadership-coach](./skills/zach-leadership-coach/README.md) | 用亚马逊领导力原则做决策、复盘、自检和沟通教练 | Ready |
-| [zach-md-html](./skills/zach-md-html/README.md) | 把 md/html/docx/pdf/url 串成可复用的文档转换与发布流水线 | Ready |
+| [zach-term-miner](./skills/zach-term-miner/README.md) | 术语挖掘：做任务前先弄清 AI 听得懂的专业术语，并给出「大白话 → 术语版」prompt 对照 | Ready |
+| [zach-md-html](./skills/zach-md-html/README.md) | 旧版 Markdown→HTML 机械转换兼容器；不再承担日常报告生成 | Deprecated |
 
 ---
 

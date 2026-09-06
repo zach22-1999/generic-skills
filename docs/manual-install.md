@@ -14,7 +14,9 @@ cd generic-skills
 当前示例：
 
 - `skills/zach-leadership-coach`
-- `skills/zach-md-html`
+- `skills/zach-term-miner`
+
+> `skills/zach-md-html` 已降级为兼容备用，不建议新安装。只有需要保留现成 Markdown 结构并机械转换旧主题 HTML 时才使用。
 
 ## 3. 放到你的工作区
 
@@ -25,8 +27,7 @@ cd generic-skills
 ```bash
 mkdir -p /path/to/your-workspace/.claude/skills
 cp -R skills/zach-leadership-coach /path/to/your-workspace/.claude/skills/
-# 或者：
-cp -R skills/zach-md-html /path/to/your-workspace/.claude/skills/
+cp -R skills/zach-term-miner /path/to/your-workspace/.claude/skills/
 ```
 
 ### Codex / Cursor
@@ -42,8 +43,4 @@ cp -R skills/zach-md-html /path/to/your-workspace/.claude/skills/
 请使用 zach-leadership-coach，帮我做一次领导力原则自检。
 ```
 
-或：
-
-```text
-请使用 zach-md-html，把 examples/input/md-vs-html.md 转成 article 风格 HTML。
-```
+兼容转换器如已安装，可用“请显式使用 zach-md-html，不要重组内容，只把现成 Markdown 机械转换成 HTML”验证；普通 HTML 报告不应安装或调用它。

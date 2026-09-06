@@ -1,7 +1,7 @@
 /* ==========================================================================
-   zach-md-html / report — Wide-body publishing-grade report theme
+   zach-md-html / report — Reading-first publishing-grade report theme
    For: technical reports, whitepapers, research, product docs, dashboards
-   Philosophy: information density × restrained typography × table-friendly
+   Philosophy: readable prose × restrained typography × contained tables
    No: cyber-neon, purple gradients, #0D1117 dark blue, emoji as icons
    ========================================================================== */
 
@@ -29,9 +29,10 @@
   --color-positive: #1c6e3d;
   --color-negative: #a32a2a;
 
-  --max-prose: 820px;
-  --max-figure: 1100px;
-  --gutter: clamp(24px, 4vw, 80px);
+  --max-prose: 760px;
+  --max-table: 900px;
+  --max-figure: 960px;
+  --gutter: clamp(18px, 4vw, 56px);
   --rhythm: 1em;
 }
 
@@ -61,7 +62,7 @@ html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  padding: clamp(32px, 5vw, 80px) var(--gutter) 6rem;
+  padding: clamp(32px, 5vw, 72px) var(--gutter) 6rem;
   font-family: var(--font-sans-en), var(--font-sans-zh);
   font-feature-settings: "kern", "liga", "calt";
   line-height: 1.7;
@@ -73,6 +74,7 @@ body {
 }
 
 header.title-block, main, article, body > section {
+  width: min(100%, var(--max-prose));
   max-width: var(--max-prose);
   margin-left: auto;
   margin-right: auto;
@@ -145,7 +147,10 @@ h5 {
 }
 h6 { font-size: 0.78rem; color: var(--color-ink-mute); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
 
-article { counter-reset: section-num; }
+article {
+  counter-reset: section-num;
+  overflow-wrap: break-word;
+}
 
 /* ---------- paragraphs ---------- */
 
@@ -212,10 +217,14 @@ pre code { background: transparent; padding: 0; color: var(--color-code-ink); }
 
 table {
   width: 100%;
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
   margin: 1.6em 0;
   border-collapse: collapse;
   font-size: 0.93em;
   font-variant-numeric: tabular-nums;
+  -webkit-overflow-scrolling: touch;
 }
 caption {
   caption-side: top;
@@ -235,8 +244,13 @@ tbody tr:nth-child(even) { background: var(--color-table-row-alt); }
 tbody tr:last-child { border-bottom: 2px solid var(--color-ink); }
 th, td {
   text-align: left;
-  padding: 0.5em 0.8em;
+  padding: 0.52em 0.75em;
   vertical-align: top;
+  min-width: 7.5rem;
+}
+th:first-child,
+td:first-child {
+  min-width: 6rem;
 }
 th {
   font-weight: 600;
