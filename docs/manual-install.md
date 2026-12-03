@@ -15,6 +15,7 @@ cd generic-skills
 
 - `skills/zach-leadership-coach`
 - `skills/zach-term-miner`
+- `skills/zach-workspace-doctor`
 
 > `skills/zach-md-html` 已降级为兼容备用，不建议新安装。只有需要保留现成 Markdown 结构并机械转换旧主题 HTML 时才使用。
 

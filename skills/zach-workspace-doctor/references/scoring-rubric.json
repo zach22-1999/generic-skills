@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "modules": [
+    {
+      "id": "tools",
+      "name": "MCP 与外部工具",
+      "weight": 15,
+      "optional": false
+    },
+    {
+      "id": "rules",
+      "name": "规则文件与开机阅读负担",
+      "weight": 15,
+      "optional": false
+    },
+    {
+      "id": "cross_agent",
+      "name": "跨 Agent 一致性与项目隔离",
+      "weight": 15,
+      "optional": false
+    },
+    {
+      "id": "skills",
+      "name": "Skill 质量与脚本下沉",
+      "weight": 15,
+      "optional": true
+    },
+    {
+      "id": "context",
+      "name": "上下文控制与交接习惯",
+      "weight": 10,
+      "optional": false
+    },
+    {
+      "id": "knowledge",
+      "name": "知识库与记忆管理",
+      "weight": 10,
+      "optional": true
+    },
+    {
+      "id": "safety",
+      "name": "安全边界与人工确认门",
+      "weight": 10,
+      "optional": false
+    },
+    {
+      "id": "eval",
+      "name": "真实样本验收机制",
+      "weight": 10,
+      "optional": false
+    }
+  ],
+  "dimension_weights": {
+    "task_effect": 0.4,
+    "efficiency": 0.25,
+    "adaptability": 0.2,
+    "verifiability": 0.15
+  },
+  "anchors": {
+    "0": "已证实不可用，或持续干扰模型判断",
+    "1": "负担显著或存在明显冲突，需大量人工补救",
+    "2": "部分有效，但存在过期配置、冗余加载或跨端漏配",
+    "3": "基本可用，有明确可瘦身或加固的具体项",
+    "4": "精简清晰，启动负担可控，关键规则有验证",
+    "5": "多场景实测稳定增益，换模型与跨端自适应且验收闭环完整"
+  },
+  "unused_module_policy": "用户未启用的可选模块标记为 not_applicable，剔除权重后按已启用权重等比折算百分制总分；严禁因未启用扣零分或劝用户补建复杂架构。"
+}
